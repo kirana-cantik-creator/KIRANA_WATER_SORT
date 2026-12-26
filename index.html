@@ -12,10 +12,10 @@ button{font-weight:bold;font-size:14px;font-family:inherit;border:0;border-radiu
 <script>
 const CAP=4;
 function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
-const top=t=>t[t.length-1];
-function run(t){let n=0;while(n<t.length&&t[t.length-1-n]===top(t))n++;return n}
+const atas=t=>t[t.length-1];
+function run(t){let n=0;while(n<t.length&&t[t.length-1-n]===atas(t))n++;return n}
 let LOCK=null;const shut=(s,i)=>LOCK&&LOCK.i===i&&s.filter(t=>t.length===CAP&&run(t)===CAP).length<LOCK.need;
-const can=(s,a,b)=>a!==b&&!shut(s,a)&&!shut(s,b)&&s[a].length>0&&s[b].length<CAP&&(!s[b].length||top(s[b])===top(s[a]));
+const can=(s,a,b)=>a!==b&&!shut(s,a)&&!shut(s,b)&&s[a].length>0&&s[b].length<CAP&&(!s[b].length||atas(s[b])===atas(s[a]));
 function pour(s,a,b){let n=Math.min(run(s[a]),CAP-s[b].length);for(let i=0;i<n;i++)s[b].push(s[a].pop());return n}
 const won=s=>s.every(t=>!t.length||(t.length===CAP&&run(t)===CAP));
 function solve(start,limit=40000){const seen=new Set,path=[];let n=0;
@@ -94,7 +94,7 @@ cv.onpointerdown=e=>{if(!G||anim)return;const b=cv.getBoundingClientRect(),px=e.
 const i=rects.findIndex(r=>px>=r.x-5&&px<=r.x+r.w+5&&py>=r.y-30&&py<=r.y+r.h);if(i<0)return;
 if(sel<0||sel===i){sel=sel===i||!G.tubes[i].length?-1:i;beep(440,.06);return}
 if(!can(G.tubes,sel,i)){sel=G.tubes[i].length?i:-1;beep(200);buzz(40);return}
-const before=G.tubes.map(t=>t.slice()),c=top(G.tubes[sel]);G.hist.push(before);const n=pour(G.tubes,sel,i);G.moves++;
+const before=G.tubes.map(t=>t.slice()),c=atas(G.tubes[sel]);G.hist.push(before);const n=pour(G.tubes,sel,i);G.moves++;
 anim={a:sel,b:i,n,c,before,t:performance.now()};sel=-1;for(let k=0;k<6;k++)beep(300+k*60,.09,.1+k*.06);keep();hud()};
 function tube(r,cells,dx,dy,rot,t,amount,hid=0){x.save();x.translate(r.x+r.w/2+dx,r.y+dy);x.rotate(rot);x.translate(-r.w/2,0);
 const shape=()=>{x.beginPath();x.roundRect(0,0,r.w,r.h,[4,4,r.w/2,r.w/2])};shape();x.fillStyle='#ffffff55';x.fill();x.save();x.clip();
@@ -143,7 +143,7 @@ if(g.mode==='classic'||g.mode==='endless'){D[g.mode]++;g.lv=D[g.mode]*12}
 finish0();check()};
 const use0=use;use=k=>{period();const before=D.items[k];
 if(k!=='remove')use0(k);else{if(!G||anim)return;if(!before)return toast('Stok habis, beli di toko');if(sel<0||!G.tubes[sel].length)return toast('Pilih dulu tabung berisi warna yang mau dihapus');
-const c=top(G.tubes[sel]),next=G.tubes.map(t=>t.filter(v=>v!==c));if(!solve(next,200000))return toast('Warna ini tidak bisa dihapus sekarang');
+const c=atas(G.tubes[sel]),next=G.tubes.map(t=>t.filter(v=>v!==c));if(!solve(next,200000))return toast('Warna ini tidak bisa dihapus sekarang');
 G.tubes=next;G.hist=[];sel=-1;D.items.remove--;keep();hud();if(won(next))return (D.st.items++,finish())}
 if(D.items[k]<before){D.st.items++;check()}};
 rm.onclick=()=>use('remove');
