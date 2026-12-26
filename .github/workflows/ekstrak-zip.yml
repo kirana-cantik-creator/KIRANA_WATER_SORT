@@ -1,0 +1,34 @@
+name: Ekstrak ZIP ke root
+
+on:
+  push:
+    paths:
+      - KIRANA-WATER-SORT.zip
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  ekstrak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ekstrak dan simpan
+        run: |
+          t=$(mktemp -d)
+          unzip -oq KIRANA-WATER-SORT.zip -d "$t"
+          cp -a "$t/KIRANA-WATER-SORT/." .
+          rm KIRANA-WATER-SORT.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Ekstrak ZIP ke root"
+          git push
+
+      - name: Perbarui GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" || echo "Pages belum aktif"
