@@ -9,5 +9,5 @@ Unggah isi folder ke repositori, buka Settings > Pages, pilih branch main. Di An
 Di Android Studio: Build > Build APK. Kunci portrait: android:screenOrientation="portrait" di AndroidManifest.xml.
 Tombol kembali Android belum ditangani khusus.
 ## Belum ada
-Multiplayer, leaderboard, Supabase/login, Classic, Endless, Remove Color, achievement, misi, koleksi, musik, tabung terkunci/tersembunyi, IndexedDB.
+Multiplayer, leaderboard, Supabase/login, koleksi avatar/badge, peti, event, tabung tertutup, kapasitas bervariasi, desain tabung per tema, IndexedDB, backup.
 Saat mengubah file, naikkan versi cache di service-worker.js.
